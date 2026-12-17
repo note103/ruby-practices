@@ -35,9 +35,7 @@ class Bowling
           total_score += frame.sum
           if next_frame
             total_score += next_frame.sum
-            if next_frame.strike? && next_next_frame
-              total_score += next_next_frame.shots.first
-            end
+            total_score += next_next_frame.shots.first if next_frame.strike? && next_next_frame
           end
         elsif frame.spare?
           total_score += 10
