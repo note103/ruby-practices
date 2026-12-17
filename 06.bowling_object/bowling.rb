@@ -24,27 +24,36 @@ class Bowling
     @frames << current_frame unless current_frame.shots.empty?
   end
 
-  def score
+  def total_score
     total_score = 0
     @frames.each_with_index do |frame, index|
-      next_frame = @frames[index + 1]
-      next_next_frame = @frames[index + 2]
-
-      if index < 10
-        if frame.strike?
-          total_score += frame.sum
-          if next_frame
-            total_score += next_frame.sum
-            total_score += next_next_frame.shots.first if next_frame.strike? && next_next_frame
-          end
-        elsif frame.spare?
-          total_score += 10
-          total_score += next_frame.shots.first if next_frame
-        else
-          total_score += frame.sum
-        end
-      end
+      total_score += frame_score(frame, index) if index < 10
     end
     total_score
+  end
+
+  def frame_score(frame, index)
+    next_frame = @frames[index + 1]
+    next_next_frame = @frames[index + 2]
+
+    if frame.strike?
+      strike_score(frame, next_frame, next_next_frame)
+    elsif frame.spare?
+      spare_score(frame, next_frame)
+    else
+      frame.sum
+    end
+  end
+
+  def strike_score(frame, next_frame, next_next_frame)
+    if next_frame.strike? && next_next_frame
+      frame.sum + next_frame.sum + next_next_frame.shots.first
+    elsif next_frame
+      frame.sum + next_frame.sum
+    end
+  end
+
+  def spare_score(frame, next_frame)
+    frame.sum + next_frame.shots.first
   end
 end
