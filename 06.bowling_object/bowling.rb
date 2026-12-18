@@ -9,6 +9,16 @@ class Bowling
     build_frames(shot_results)
   end
 
+  def total_score
+    total_score = 0
+    @frames.each_with_index do |frame, index|
+      total_score += frame_score(frame, index) if index < 10
+    end
+    total_score
+  end
+
+  private
+
   def build_frames(shot_results)
     current_frame = Frame.new
     shot_results.each do |shot_result|
@@ -22,14 +32,6 @@ class Bowling
     end
 
     @frames << current_frame unless current_frame.shots.empty?
-  end
-
-  def total_score
-    total_score = 0
-    @frames.each_with_index do |frame, index|
-      total_score += frame_score(frame, index) if index < 10
-    end
-    total_score
   end
 
   def frame_score(frame, index)
