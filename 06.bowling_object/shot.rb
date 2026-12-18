@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 class Shot
-  attr_reader :shot
-
   def initialize(shot)
     @shot = shot
   end
